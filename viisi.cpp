@@ -1,0 +1,24 @@
+#include <iostream>
+#include <iomanip>
+using namespace std;
+
+int main() {
+    int count = 0;
+
+    for (int i = 0; i <= 999999; i++) {
+        int left = i / 1000;
+        int right = i % 1000;
+
+        int sumLeft = (left / 100) + (left / 10 % 10) + (left % 10);
+        int sumRight = (right / 100) + (right / 10 % 10) + (right % 10);
+
+        if (sumLeft == sumRight) {
+            cout << setw(6) << setfill('0') << i << endl;
+            count++;
+        }
+    }
+
+    cout << "Total lucky tickets: " << count << endl;
+
+    return 0;
+}
